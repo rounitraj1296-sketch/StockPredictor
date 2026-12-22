@@ -2,6 +2,10 @@ streamlit
 pandas
 numpy
 yfinance
+rapidfuzz
+textblob
+feedparser
+pytz
 plotly
 scikit-learn
 tensorflow

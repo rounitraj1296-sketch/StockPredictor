@@ -327,8 +327,12 @@ def run_app():
     user_question = st.text_input("Ask your question")
 
     if st.button("Ask AI") and user_question:
-        ai_response = analyze_stock_with_ai(symbol, ratios, sentiment)
-        st.markdown(ai_response)
+        try:
+            ai_response = analyze_stock_with_ai(symbol, ratios, sentiment)
+        except RuntimeError as error:
+            st.error(str(error))
+        else:
+            st.markdown(ai_response)
 
     st.subheader("💼 Portfolio Tracker")
 
