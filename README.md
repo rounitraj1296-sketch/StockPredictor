@@ -178,18 +178,28 @@ stock_predictor/
 
 ## ⚙ Installation
 
-### 1️⃣ Clone the Repository
+### Clone and run locally
+
 ```bash
-git clone https://github.com/yourusername/ai-stock-dashboard.git
-cd ai-stock-dashboard
-
-2️⃣ Install Dependencies
+git clone https://github.com/rounitraj1296-sketch/StockPredictor.git
+cd StockPredictor
 pip install -r requirements.txt
-
-3️⃣ Run the App
 streamlit run app.py
+```
 
-📊 Example Capabilities
+## ☁️ Deploy on Streamlit Community Cloud
+
+1. Create a new app from this repository and select `app.py` as the entrypoint.
+2. Streamlit Cloud installs the packages listed in `requirements.txt` during deployment.
+3. To enable AI analysis, add this to the app's **Settings → Secrets**:
+
+```toml
+GROQ_API_KEY = "your-groq-api-key"
+```
+
+The dashboard starts without this secret; only the AI analysis feature requires it.
+
+## 📊 Example Capabilities
 
 ✔ Real-time market tracking
 ✔ AI-generated investment reasoning

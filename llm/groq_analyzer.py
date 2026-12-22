@@ -5,17 +5,24 @@ from dotenv import load_dotenv
 # Load .env file
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
-
-if not api_key:
-    raise ValueError(
-        "GROQ_API_KEY not found. Please add it to your .env file."
-    )
-
-client = Groq(api_key=api_key)
-
 
 def analyze_stock_with_ai(symbol, financials, sentiment):
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        try:
+            import streamlit as st
+
+            api_key = st.secrets.get("GROQ_API_KEY")
+        except FileNotFoundError:
+            api_key = None
+
+    if not api_key:
+        raise RuntimeError(
+            "GROQ_API_KEY is not configured. Add it to Streamlit Cloud secrets "
+            "or set it as an environment variable."
+        )
+
+    client = Groq(api_key=api_key)
 
     prompt = f"""
 You are a professional stock analyst.
